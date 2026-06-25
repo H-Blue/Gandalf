@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A phone-first Gandalf-themed room check tracker for Sowell RAs."
+    />
+    <meta name="theme-color" content="#121611" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sowell Watch" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Sowell Staff of Room Checks</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="mist" aria-hidden="true"></div>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Sowell Hall</p>
+        <h1>Staff of Room Checks</h1>
+        <p class="tagline">A wizard is never late. Neither is a room check.</p>
+      </div>
+      <button class="ghost-button" id="newRoundButton" type="button">
+        New Watch
+      </button>
+    </header>
+
+    <main>
+      <section class="stats-grid" aria-label="Current watch summary">
+        <article class="stat-card">
+          <span>Open Berths</span>
+          <strong id="vacantCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Claimed Berths</span>
+          <strong id="occupiedCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Doors Unchecked</span>
+          <strong id="uncheckedCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Present / Absent</span>
+          <strong id="presentAbsentCount">0 / 0</strong>
+        </article>
+      </section>
+
+      <section class="panel command-panel" aria-labelledby="commandTitle">
+        <div>
+          <p class="eyebrow">The Grey Council</p>
+          <h2 id="commandTitle">RA command</h2>
+        </div>
+        <label class="field">
+          <span>RA name</span>
+          <input id="raNameInput" type="text" placeholder="Gandalf the RA" />
+        </label>
+        <div class="toolbar" aria-label="Room filters">
+          <label class="field compact">
+            <span>Hall level</span>
+            <select id="floorFilter">
+              <option value="all">All floors</option>
+              <option value="1">Floor 1</option>
+              <option value="2">Floor 2</option>
+              <option value="3">Floor 3</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Seeing stone</span>
+            <input id="searchInput" type="search" placeholder="Room or resident" />
+          </label>
+          <label class="field compact">
+            <span>Show</span>
+            <select id="statusFilter">
+              <option value="all">All rooms</option>
+              <option value="needs-check">Needs check</option>
+              <option value="complete">Complete</option>
+              <option value="vacancy">Has vacancy</option>
+              <option value="absent">Absent marked</option>
+            </select>
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="installButton" class="install-button" type="button" hidden>
+            Add to Phone
+          </button>
+          <button id="exportCsvButton" type="button">Export Scroll</button>
+          <button id="exportJsonButton" type="button">Backup Grimoire</button>
+          <label class="import-button">
+            Restore Grimoire
+            <input id="importJsonInput" type="file" accept="application/json" />
+          </label>
+        </div>
+      </section>
+
+      <section class="watch-strip" aria-live="polite">
+        <div>
+          <p class="eyebrow">Current watch</p>
+          <p id="roundMeta">Preparing the path through Moria...</p>
+        </div>
+        <p id="saveStatus">Saved in this browser</p>
+      </section>
+
+      <section class="room-list" id="roomList" aria-label="Sowell room list"></section>
+    </main>
+
+    <template id="roomTemplate">
+      <article class="room-card">
+        <div class="room-card__header">
+          <div>
+            <p class="eyebrow">Chamber</p>
+            <h3></h3>
+          </div>
+          <span class="room-state"></span>
+        </div>
+        <div class="beds"></div>
+        <label class="field note-field">
+          <span>Runes about the room</span>
+          <textarea rows="3" placeholder="Space notes, concerns, or signs of great wisdom"></textarea>
+        </label>
+      </article>
+    </template>
+
+    <template id="bedTemplate">
+      <div class="bed-row">
+        <div class="bed-row__top">
+          <strong></strong>
+          <label class="vacancy-toggle">
+            <input type="checkbox" />
+            <span>Open berth</span>
+          </label>
+        </div>
+        <input class="resident-input" type="text" placeholder="Resident name" />
+        <div class="gandalf-actions" aria-label="Presence controls">
+          <button class="gandalf-button present" type="button">
+            <img src="assets/gandalf-happy.png" alt="" />
+            <span>Present</span>
+          </button>
+          <button class="gandalf-button absent" type="button">
+            <img src="assets/gandalf-sad.png" alt="" />
+            <span>Absent</span>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
